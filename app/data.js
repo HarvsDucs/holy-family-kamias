@@ -59,7 +59,7 @@ export const sevenSacraments = [
     title: "Baptism",
     main: true,
     icon: "water",
-    schedule: "Sundays at 11:00 AM (regular)",
+    schedule: "Every Sunday at 11:30 AM",
     detail:
       "The gateway to life in the Spirit. Through water and the Holy Spirit we are freed from sin and reborn as children of God.",
     href: "/baptism",
@@ -274,18 +274,30 @@ export const baptismInfo = {
   intro:
     "Through Baptism we are cleansed of original sin and reborn as children of God and members of His Church. Holy Family Parish warmly welcomes you and your child to this first and foundational sacrament.",
   schedule:
-    "Regular baptisms are held on Sundays at 11:00 AM. Individual schedules may be arranged by appointment with the parish office.",
+    "Common baptism is every Sunday at 11:30 AM. Solo baptism is Tuesday to Saturday, 9:00 AM to 11:00 AM. Please register at the parish office at least one week before the baptism.",
   requirements: [
-    "Photocopy of the child's PSA / birth certificate",
-    "Valid IDs of the parents",
-    "Full names of the chosen godparents (ninong / ninang)",
-    "Attendance at the pre-baptismal seminar for parents and godparents",
-    "Accomplished baptismal application form from the parish office",
+    "Photocopy of the registered birth certificate",
+    "Photocopy of the parents' marriage certificate",
+    "Certificate of Permission, if you are not a parishioner of Holy Family Parish",
+    "Certificate of No Record of Baptism from three churches, if the child is 2 years old or above",
+    "Photocopy of the baptismal certificate of the primary sponsors",
   ],
   reminders: [
-    "Godparents should be practicing Catholics who have received the Sacraments of Baptism, Confirmation, and Holy Communion.",
-    "Please coordinate with the parish office at least one week before your preferred date.",
-    "A donation for the parish may be given, but it is never a condition for receiving the sacrament.",
+    "Principal sponsors (ninong and ninang) must be Catholic.",
+    "Register at least one week before the date of baptism.",
+    "Please come on time. Latecomers will not be accommodated.",
+  ],
+  fees: [
+    {
+      label: "Common baptism",
+      price: "₱500",
+      note: "One pair of principal sponsors, with 2 candles. ₱50 for each additional sponsor.",
+    },
+    {
+      label: "Solo baptism",
+      price: "₱2,500",
+      note: "Up to 10 pairs of sponsors, with 10 candles.",
+    },
   ],
 };
 
@@ -309,6 +321,28 @@ export const weddingInfo = {
     "After the initial requirements are submitted, the Marriage Banns & Permission, Pre-Cana Seminar, and Canonical Interview will follow.",
     "Parish office hours: Tuesday to Sunday, 8:00 AM – 12:00 NN and 2:00 PM – 6:00 PM (closed Mondays).",
     "Requirements may vary if either party was previously married or belongs to another parish or rite.",
+  ],
+  fees: [
+    {
+      label: "Package A",
+      price: "₱25,000",
+      note: "Aircon and electricity, church donation, carpet, soloist, full flowers (altar and aisle), white dove, and priest stipend.",
+    },
+    {
+      label: "Package B",
+      price: "₱20,000",
+      note: "Same as Package A, but with big fans instead of aircon.",
+    },
+    {
+      label: "Package C",
+      price: "₱7,000",
+      note: "Big fans and electricity, church donation, and priest stipend.",
+    },
+    {
+      label: "Optional floral arch",
+      price: "₱2,500",
+      note: "Added to any package.",
+    },
   ],
 };
 

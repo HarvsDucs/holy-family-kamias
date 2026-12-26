@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Header from "../components/Header";
+import Fees from "../components/Fees";
 import Footer from "../components/Footer";
 import { weddingInfo, parish } from "../data";
 
@@ -117,6 +118,8 @@ export default function WeddingsPage() {
               </p>
             </aside>
           </div>
+
+          <Fees fees={weddingInfo.fees} />
 
           <div className="mt-12 text-center">
             <a
