@@ -6,11 +6,11 @@ function Row({ icon, label, children }) {
       <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gold/15 text-navy">
         {icon}
       </span>
-      <div>
-        <p className="text-xs font-semibold uppercase tracking-wider text-teal">
+      <div className="min-w-0">
+        <p className="text-sm font-semibold text-teal-deep">
           {label}
         </p>
-        <div className="mt-1 text-navy/85">{children}</div>
+        <div className="mt-1 text-navy/90">{children}</div>
       </div>
     </div>
   );
@@ -22,13 +22,13 @@ export default function Visit() {
   );
 
   return (
-    <section id="visit" className="relative bg-cream py-24">
+    <section id="visit" className="relative bg-cream py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-6">
         <div className="text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.35em] text-teal">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-teal-deep">
             Come &amp; See
           </p>
-          <h2 className="mt-3 font-display text-4xl font-semibold text-navy sm:text-5xl">
+          <h2 className="mt-3 font-display text-4xl font-bold text-navy sm:text-5xl">
             Visit Us
           </h2>
           <div className="gold-rule mx-auto my-6" />
@@ -47,6 +47,31 @@ export default function Visit() {
               }
             >
               <p className="leading-relaxed">{parish.address}</p>
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${mapsQuery}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-gold mt-4"
+              >
+                Get Directions
+              </a>
+            </Row>
+
+            <Row
+              label="Call the Parish Office"
+              icon={
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z" />
+                </svg>
+              }
+            >
+              <div className="mt-2 flex flex-wrap gap-3">
+                {parish.phones.map((p) => (
+                  <a key={p.href} href={p.href} className="btn btn-navy">
+                    Call {p.label}
+                  </a>
+                ))}
+              </div>
             </Row>
 
             <Row
@@ -60,9 +85,10 @@ export default function Visit() {
             >
               <a
                 href={`mailto:${parish.email}`}
-                className="transition-colors hover:text-gold"
+                className="inline-block py-2 font-medium underline decoration-gold decoration-2 underline-offset-4 [overflow-wrap:anywhere]"
               >
-                {parish.email}
+                {parish.email.split("@")[0]}
+                <wbr />@{parish.email.split("@")[1]}
               </a>
             </Row>
 
@@ -78,17 +104,20 @@ export default function Visit() {
                 href={parish.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="transition-colors hover:text-gold"
+                className="inline-flex min-h-12 items-center font-medium underline decoration-gold decoration-2 underline-offset-4 [overflow-wrap:anywhere]"
               >
                 {parish.facebookLabel}
               </a>
             </Row>
 
             <div className="rounded-2xl border border-navy/10 bg-white/70 p-6">
-              <p className="font-display text-xl font-semibold text-navy">
+              <p className="font-display text-xl font-bold text-navy">
                 Parish Office
               </p>
-              <p className="mt-2 text-sm font-light leading-relaxed text-navy/70">
+              <p className="mt-2 text-base font-semibold leading-relaxed text-navy">
+                {parish.officeHours}
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-navy/90">
                 For baptism arrangements, sacrament appointments, certificates,
                 and other concerns, please coordinate with the parish office or
                 message us on Facebook.

@@ -5,9 +5,14 @@ export const parish = {
   location: "Kamias",
   fullName: "Holy Family Parish – Kamias",
   tagline: "A Roman Catholic Community",
-  address: "K-7 / K-1 18L, Barangay West Kamias, Quezon City, Philippines 1102",
+  address: "K-7 corner K-I Streets, Barangay West Kamias, Quezon City, Philippines 1102",
   email: "holyfamilyparishkamias@gmail.com",
-  facebook: "https://www.facebook.com/Holy-Family-Parish-Kamias",
+  phones: [
+    { label: "(02) 8929-5280", href: "tel:+63289295280" },
+    { label: "0994-410-8663", href: "tel:+639944108663" },
+  ],
+  officeHours: "Tuesday to Sunday, 8:00 AM to 12:00 NN and 2:00 PM to 6:00 PM. Closed on Mondays.",
+  facebook: "https://www.facebook.com/hfpkamias",
   facebookLabel: "Holy Family Parish – Kamias",
 };
 
@@ -31,8 +36,7 @@ export const saturdayMass = {
   times: ["6:30 AM", "6:00 PM"],
 };
 
-// Horizontally scrolling parish gallery (placeholders for future photos).
-// Add an `image` field (e.g. "/assets/gallery-mass.jpeg") to show a real photo.
+// Horizontally scrolling parish gallery.
 export const galleryPhotos = [
   { caption: "The Holy Sacrifice of the Mass", image: "/assets/parish/altar-mass.jpg" },
   { caption: "Gathered for Sunday Mass", image: "/assets/parish/sunday-mass.jpg" },
@@ -135,35 +139,46 @@ export const officeServices = [
   },
 ];
 
-// Templated placeholder announcements — edit these with real parish updates.
+// Parish announcements, newest or most urgent first. Optional fields:
+// `schedule` (list of times) and `image` (a picture in public/assets).
 export const announcements = [
   {
-    title: "Welcome to Our Parish Announcements",
-    date: "June 28, 2026",
+    title: "Feast of the Holy Family",
+    date: "Sunday, December 27, 2026",
+    category: "Mass Schedule",
+    excerpt: "Join us as we celebrate the feast of our parish's namesake.",
+    schedule: ["6:00 AM", "8:00 AM", "10:00 AM", "3:00 PM", "4:00 PM", "6:00 PM", "7:15 PM"],
+  },
+  {
+    title: "New Year's Eve Mass",
+    date: "Thursday, December 31, 2026",
+    category: "Mass Schedule",
+    excerpt:
+      "Vigil of the Solemnity of Mary, Mother of God. Dress code: aqua blue.",
+    schedule: ["8:00 PM"],
+  },
+  {
+    title: "New Year's Day Masses",
+    date: "Friday, January 1, 2027",
+    category: "Mass Schedule",
+    excerpt:
+      "Solemnity of Mary, Mother of God. There is no 6:00 AM Mass and no 7:15 PM Mass on this day.",
+    schedule: ["8:00 AM", "10:00 AM", "4:00 PM", "6:00 PM"],
+  },
+  {
+    title: "Dream Cycle: 46th Parish Fiesta Raffle",
+    date: "Friday, February 5, 2027, 7:00 PM",
+    category: "Fiesta",
+    excerpt:
+      "The grand raffle draw for our 46th Parish Fiesta. Proceeds will help buy a utility vehicle for the parish.",
+  },
+  {
+    title: "Handog sa 'Yo: Annual Christmas Gift-Giving",
+    date: "December 5, 2026",
     category: "Parish News",
     excerpt:
-      "This is a sample announcement. Use this space to share parish news, reminders, and messages from the parish priest with the community.",
-  },
-  {
-    title: "Upcoming Feast Day Celebration",
-    date: "June 25, 2026",
-    category: "Events",
-    excerpt:
-      "Placeholder details for an upcoming celebration or special Mass. Include the date, time, and any preparations the community should know about.",
-  },
-  {
-    title: "Schedule of Recollection & Formation",
-    date: "June 20, 2026",
-    category: "Ministry",
-    excerpt:
-      "Use this template to post schedules for recollections, seminars, catechism, and ministry formation sessions held at the parish.",
-  },
-  {
-    title: "Parish Office Hours Reminder",
-    date: "June 15, 2026",
-    category: "Notice",
-    excerpt:
-      "A reminder template for office hours, document requests, and other parish office concerns. Edit the details as needed.",
+      "Our parish community gathered for the annual Christmas gift-giving.",
+    image: "/assets/parish/gift-giving.jpg",
   },
 ];
 
@@ -177,11 +192,11 @@ export const suggestionCategories = [
 ];
 
 // Parish ministries — teaser on the home page, full list at /ministries.
-// Add an `image` field (e.g. "/assets/ministry-youth.jpeg") to any item to
-// replace its placeholder picture with a real photo.
+// Items without an `image` show the parish logo instead.
 export const ministries = [
   {
     name: "Social Communications Ministry",
+    image: "/assets/parish/social-communications.jpg",
     blurb:
       "Proclaim the Gospel in the digital age. Take photos, run our online pages, and design materials that bring the parish closer to the community. Perfect for creatives, writers, and the tech-savvy.",
   },
@@ -199,6 +214,7 @@ export const ministries = [
   },
   {
     name: "Ministry of Altar Server",
+    image: "/assets/parish/altar-servers.jpg",
     blurb:
       "Serve at the altar of the Lord. Young people are invited to assist the priest during Mass — a beautiful way to grow closer to Christ through humble service.",
   },
@@ -254,7 +270,7 @@ export const ministries = [
 export const baptismInfo = {
   title: "Sacrament of Baptism",
   eyebrow: "Welcomed Into God's Family",
-  imageLabel: "Photo: Baptism at Holy Family Parish",
+  image: "/assets/inside_church.jpg",
   intro:
     "Through Baptism we are cleansed of original sin and reborn as children of God and members of His Church. Holy Family Parish warmly welcomes you and your child to this first and foundational sacrament.",
   schedule:
@@ -276,10 +292,7 @@ export const baptismInfo = {
 export const weddingInfo = {
   title: "Church Weddings",
   eyebrow: "United as One in Christ",
-  images: [
-    { label: "Church wedding ceremony" },
-    { label: "The newlyweds" },
-  ],
+  image: "/assets/parish/main-altar.jpg",
   intro:
     "Holy Matrimony is a sacred covenant in which a man and a woman are united before God. We are honored to journey with you as you prepare for this holy and joyful celebration.",
   schedule:
@@ -299,9 +312,7 @@ export const weddingInfo = {
   ],
 };
 
-// The three "pillar" cards in the About section link to these template pages.
-// Each section's `imageLabel` is a placeholder caption — replace the placeholder
-// blocks with real photos later (add an `image` field per section).
+// The three "pillar" cards in the About section link to these pages.
 export const pillars = [
   {
     slug: "faith",
@@ -313,19 +324,16 @@ export const pillars = [
     sections: [
       {
         heading: "The Holy Eucharist",
-        imageLabel: "Photo: Celebration of the Holy Mass",
         image: "/assets/faith1.jpg",
         text: "The Mass is the source and summit of our Christian life. Each celebration draws us closer to Christ, truly present in the Eucharist, and unites us as one body in Him.",
       },
       {
         heading: "A Life of Prayer",
-        imageLabel: "Photo: Eucharistic Adoration",
         image: "/assets/parish/prayer-pews.jpg",
         text: "Through personal and communal prayer, devotions, and Eucharistic adoration, we encounter the living God and grow in our relationship with Him.",
       },
       {
         heading: "Handing On the Faith",
-        imageLabel: "Photo: Catechism & faith formation",
         image: "/assets/faith2.jpg",
         text: "We pass on the faith to the next generation through catechism, formation, and the witness of a community that strives to live the Gospel each day.",
       },
@@ -341,19 +349,16 @@ export const pillars = [
     sections: [
       {
         heading: "A Welcoming Community",
-        imageLabel: "Photo: Parishioners after Sunday Mass",
         image: "/assets/parish/warm-welcome.jpg",
         text: "Whether you have worshipped here for decades or are visiting for the first time, you are family. All are welcome at the Lord's table.",
       },
       {
         heading: "Journeying Together",
-        imageLabel: "Photo: Parish fellowship & gatherings",
         image: "/assets/parish/fellowship-table.jpg",
         text: "From baptisms to weddings, in joys and in sorrows, we walk beside one another — celebrating life's milestones and supporting each other in times of need.",
       },
       {
         heading: "Growing in Fellowship",
-        imageLabel: "Photo: Ministries & parish events",
         image: "/assets/parish/young-musicians.jpg",
         text: "Our many ministries and parish events bring people together, building lasting friendships rooted in faith and shared service.",
       },
@@ -369,19 +374,16 @@ export const pillars = [
     sections: [
       {
         heading: "Feeding the Hungry",
-        imageLabel: "Photo: Parish feeding program",
         image: "/assets/parish/sharing-food.jpg",
         text: "Our parish regularly goes out to feed the hungry and share what we have with those who have little. In serving them, we serve Christ Himself.",
       },
       {
         heading: "Caring for the Least",
-        imageLabel: "Photo: Charity & relief drives",
         image: "/assets/parish/serving-meals.jpg",
         text: "Through relief drives, medical missions, and outreach to the marginalized, we extend the compassion of God to the most vulnerable in our community.",
       },
       {
         heading: "A Call to Serve",
-        imageLabel: "Photo: Volunteers in action",
         image: "/assets/parish/volunteers.jpg",
         text: "Every parishioner is invited to take part in our works of mercy. Together, we become the hands and feet of Christ in the world.",
       },
@@ -389,14 +391,47 @@ export const pillars = [
   },
 ];
 
+// Sponsors thanked on the /sponsors page. To add another sponsor, copy one
+// { ... } block, edit it, and put its picture in public/assets/sponsors.
+export const sponsors = [
+  {
+    name: "Ferdimar Enterprise",
+    gift: "Donated the printing of 15,000 tickets for our parish fundraiser, Dream Cycle.",
+    message:
+      "Every time our parish holds a fundraiser, Ferdimar Enterprise donates the printing. Thank you for your faithful and generous support!",
+    fundraiser: {
+      title: "Dream Cycle",
+      details: [
+        { label: "Event", value: "46th Parish Fiesta Raffle" },
+        { label: "Grand raffle draw", value: "February 5, 2027, 7:00 PM" },
+        { label: "Grand prize", value: "Yamaha NMax V3" },
+        { label: "2nd prize", value: "NWow EMC Golf" },
+        { label: "Consolation prizes", value: "10 winners of ₱5,000" },
+        {
+          label: "Where the donations go",
+          value: "To help buy a utility vehicle for the parish",
+        },
+      ],
+    },
+    image: {
+      src: "/assets/sponsors/dream-cycle.jpg",
+      width: 1066,
+      height: 1600,
+      alt: "Dream Cycle raffle poster showing the grand prize motorcycle and the second prize electric vehicle",
+    },
+  },
+];
+
+// `quick: true` also shows the link directly in the header on wide screens.
 export const nav = [
   { label: "Home", href: "/#home" },
   { label: "About", href: "/#about" },
-  { label: "Mass Schedule", href: "/#mass" },
-  { label: "Sacraments", href: "/#sacraments" },
-  { label: "Parish Office", href: "/#office" },
-  { label: "Visit Us", href: "/#visit" },
+  { label: "Mass Schedule", href: "/#mass", quick: true },
+  { label: "Sacraments", href: "/#sacraments", quick: true },
+  { label: "Parish Office", href: "/#office", quick: true },
+  { label: "Visit Us", href: "/#visit", quick: true },
   { label: "Ministries", href: "/ministries" },
   { label: "Suggestions", href: "/#suggestions" },
   { label: "Announcements", href: "/announcements" },
+  { label: "Our Sponsors", href: "/sponsors", quick: true },
 ];

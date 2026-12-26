@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { announcements } from "../data";
@@ -18,15 +19,15 @@ export default function AnnouncementsPage() {
         <div className="cross-pattern absolute inset-0 opacity-40" />
         <div className="absolute -left-32 -top-32 h-96 w-96 rounded-full bg-teal/20 blur-3xl" />
         <div className="absolute -bottom-40 -right-24 h-96 w-96 rounded-full bg-gold/15 blur-3xl" />
-        <div className="relative mx-auto max-w-4xl px-6 pb-20 pt-36 text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.4em] text-gold-soft">
+        <div className="relative mx-auto max-w-4xl px-6 pb-16 pt-36 text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-gold-soft">
             Parish Bulletin
           </p>
-          <h1 className="mt-4 font-display text-5xl font-semibold text-cream sm:text-6xl">
+          <h1 className="mt-4 font-display text-4xl font-bold text-cream sm:text-6xl">
             Announcements
           </h1>
           <div className="gold-rule mx-auto my-6" />
-          <p className="mx-auto max-w-xl text-base font-light leading-relaxed text-cream/80">
+          <p className="mx-auto max-w-xl text-base leading-relaxed text-cream/90">
             Stay up to date with parish news, upcoming events, and important
             notices. Please check back regularly for the latest updates.
           </p>
@@ -36,34 +37,45 @@ export default function AnnouncementsPage() {
       {/* Announcements list */}
       <section className="bg-cream py-20">
         <div className="mx-auto max-w-4xl px-6">
-          <div className="mb-10 rounded-2xl border border-gold/30 bg-gold/10 px-5 py-4 text-center text-sm font-medium text-navy/70">
-            These are placeholder announcements. Edit them in{" "}
-            <code className="rounded bg-navy/5 px-1.5 py-0.5 font-mono text-xs text-navy">
-              app/data.js
-            </code>{" "}
-            with your actual parish updates.
-          </div>
-
           <div className="space-y-6">
             {announcements.map((a) => (
               <article
                 key={a.title}
-                className="group rounded-2xl bg-white p-7 shadow-sm ring-1 ring-navy/5 transition-all hover:-translate-y-0.5 hover:shadow-lg sm:p-8"
+                className="group rounded-2xl bg-white p-6 shadow-sm ring-1 ring-navy/5 transition-all hover:-translate-y-0.5 hover:shadow-lg sm:p-8"
               >
                 <div className="flex flex-wrap items-center gap-3">
-                  <span className="rounded-full bg-navy px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-gold">
+                  <span className="rounded-full bg-navy px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gold">
                     {a.category}
                   </span>
-                  <span className="text-xs font-medium uppercase tracking-wider text-teal">
+                  <span className="text-xs font-medium uppercase tracking-wider text-teal-deep">
                     {a.date}
                   </span>
                 </div>
-                <h2 className="mt-4 font-display text-2xl font-semibold text-navy sm:text-3xl">
+                <h2 className="mt-4 font-display text-2xl font-bold text-navy sm:text-3xl">
                   {a.title}
                 </h2>
-                <p className="mt-3 text-base font-light leading-relaxed text-navy/70">
+                <p className="mt-3 text-base leading-relaxed text-navy/90">
                   {a.excerpt}
                 </p>
+                {a.schedule && (
+                  <ul className="mt-5 flex flex-wrap gap-3" aria-label="Mass times">
+                    {a.schedule.map((t) => (
+                      <li key={t} className="rounded-xl bg-parchment px-4 py-3 text-xl font-bold text-navy">
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {a.image && (
+                  <Image
+                    src={a.image}
+                    alt={a.title}
+                    width={1600}
+                    height={1066}
+                    sizes="(max-width: 896px) 100vw, 832px"
+                    className="mt-6 h-auto w-full rounded-2xl"
+                  />
+                )}
               </article>
             ))}
           </div>
@@ -71,11 +83,11 @@ export default function AnnouncementsPage() {
           <div className="mt-12 text-center">
             <a
               href="/#home"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold uppercase tracking-wider text-navy/70 underline decoration-gold/60 underline-offset-8 transition-colors hover:text-gold hover:decoration-gold"
+              className="btn btn-navy"
             >
               <svg
-                width="16"
-                height="16"
+                width="22"
+                height="22"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"

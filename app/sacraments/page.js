@@ -57,7 +57,7 @@ const icons = {
 
 function ArrowIcon() {
   return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="transition-transform group-hover:translate-x-0.5">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="transition-transform group-hover:translate-x-0.5">
       <path d="M5 12h14M13 6l6 6-6 6" />
     </svg>
   );
@@ -65,7 +65,7 @@ function ArrowIcon() {
 
 function FeaturedCard({ s }) {
   const cardClass =
-    "group flex h-full flex-col rounded-3xl bg-white p-8 shadow-sm ring-1 ring-gold/30 transition-all hover:-translate-y-1 hover:shadow-lg sm:p-10";
+    "group flex h-full flex-col rounded-3xl bg-white p-6 shadow-sm ring-1 ring-gold/30 transition-all hover:-translate-y-1 hover:shadow-lg sm:p-10";
   const inner = (
     <>
       <div className="flex items-center gap-4">
@@ -73,24 +73,24 @@ function FeaturedCard({ s }) {
           {icons[s.icon]}
         </span>
         <div>
-          <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-teal">
+          <span className="text-xs font-semibold uppercase tracking-[0.12em] text-teal-deep">
             Main Sacrament
           </span>
-          <h3 className="font-display text-2xl font-semibold text-navy">
+          <h3 className="font-display text-2xl font-bold text-navy">
             {s.title}
           </h3>
         </div>
       </div>
       {s.schedule && (
-        <p className="mt-5 text-sm font-semibold uppercase tracking-wide text-teal">
+        <p className="mt-5 text-sm font-semibold uppercase tracking-wide text-teal-deep">
           {s.schedule}
         </p>
       )}
-      <p className="mt-3 flex-1 text-sm font-light leading-relaxed text-navy/70">
+      <p className="mt-3 flex-1 text-sm leading-relaxed text-navy/90">
         {s.detail}
       </p>
       {s.href && (
-        <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold uppercase tracking-wider text-navy/60 transition-colors group-hover:text-gold">
+        <span className="mt-5 btn btn-navy sm:self-start">
           View details
           <ArrowIcon />
         </span>
@@ -109,18 +109,18 @@ function FeaturedCard({ s }) {
 
 function SacramentCard({ s }) {
   const cardClass =
-    "group flex h-full flex-col rounded-2xl bg-white p-7 shadow-sm ring-1 ring-navy/5 transition-all hover:-translate-y-1 hover:shadow-lg";
+    "group flex h-full flex-col rounded-2xl bg-white p-6 shadow-sm ring-1 ring-navy/5 transition-all hover:-translate-y-1 hover:shadow-lg";
   const inner = (
     <>
       <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-navy text-gold transition-colors group-hover:bg-gold group-hover:text-navy-deep">
         {icons[s.icon]}
       </span>
-      <h3 className="font-display text-xl font-semibold text-navy">{s.title}</h3>
-      <p className="mt-3 flex-1 text-sm font-light leading-relaxed text-navy/70">
+      <h3 className="font-display text-xl font-bold text-navy">{s.title}</h3>
+      <p className="mt-3 flex-1 text-sm leading-relaxed text-navy/90">
         {s.detail}
       </p>
       {s.href && (
-        <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold uppercase tracking-wider text-navy/60 transition-colors group-hover:text-gold">
+        <span className="mt-4 btn btn-navy sm:self-start">
           View details
           <ArrowIcon />
         </span>
@@ -151,14 +151,14 @@ export default function SacramentsPage() {
         <div className="absolute -left-32 -top-32 h-96 w-96 rounded-full bg-teal/20 blur-3xl" />
         <div className="absolute -bottom-40 -right-24 h-96 w-96 rounded-full bg-gold/15 blur-3xl" />
         <div className="relative mx-auto max-w-4xl px-6 pb-16 pt-36 text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.4em] text-gold-soft">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-gold-soft">
             Grace &amp; Sacraments
           </p>
-          <h1 className="mt-4 font-display text-5xl font-semibold text-cream sm:text-6xl">
+          <h1 className="mt-4 font-display text-4xl font-bold text-cream sm:text-6xl">
             The Seven Sacraments
           </h1>
           <div className="gold-rule mx-auto my-6" />
-          <p className="mx-auto max-w-2xl text-base font-light leading-relaxed text-cream/80">
+          <p className="mx-auto max-w-2xl text-base leading-relaxed text-cream/90">
             The sacraments are efficacious signs of grace, instituted by Christ
             and entrusted to the Church. Here is how you can receive them in our
             parish.
@@ -170,10 +170,10 @@ export default function SacramentsPage() {
       <section className="bg-cream py-16 sm:py-20">
         <div className="mx-auto max-w-5xl px-6">
           <div className="text-center">
-            <h2 className="font-display text-3xl font-semibold text-navy sm:text-4xl">
+            <h2 className="font-display text-3xl font-bold text-navy sm:text-4xl">
               Most Requested
             </h2>
-            <p className="mx-auto mt-3 max-w-xl text-sm font-light leading-relaxed text-navy/70">
+            <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-navy/90">
               Baptism and Confession are the sacraments most often celebrated in
               the daily life of our parish.
             </p>
@@ -190,7 +190,7 @@ export default function SacramentsPage() {
       <section className="bg-parchment py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-6">
           <div className="text-center">
-            <h2 className="font-display text-3xl font-semibold text-navy sm:text-4xl">
+            <h2 className="font-display text-3xl font-bold text-navy sm:text-4xl">
               The Other Sacraments
             </h2>
             <div className="gold-rule mx-auto my-5" />
@@ -201,14 +201,14 @@ export default function SacramentsPage() {
             ))}
           </div>
 
-          <p className="mx-auto mt-12 max-w-2xl text-center text-sm font-light leading-relaxed text-navy/60">
+          <p className="mx-auto mt-12 max-w-2xl text-center text-sm leading-relaxed text-navy/90">
             To arrange any sacrament, please coordinate with the parish office or
             message us on{" "}
             <a
               href={parish.facebook}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-teal underline decoration-gold/60 underline-offset-4 hover:text-gold"
+              className="py-3 font-semibold text-teal-deep underline decoration-gold/60 underline-offset-4 hover:text-navy-deep"
             >
               Facebook
             </a>
@@ -218,9 +218,9 @@ export default function SacramentsPage() {
           <div className="mt-10 text-center">
             <a
               href="/#sacraments"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold uppercase tracking-wider text-navy/70 underline decoration-gold/60 underline-offset-8 transition-colors hover:text-gold hover:decoration-gold"
+              className="btn btn-navy"
             >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M19 12H5M11 18l-6-6 6-6" />
               </svg>
               Back to Home

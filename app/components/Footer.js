@@ -18,28 +18,28 @@ export default function Footer() {
                 />
               </span>
               <div className="leading-tight">
-                <p className="font-display text-lg font-semibold">{parish.name}</p>
-                <p className="text-[11px] uppercase tracking-[0.2em] text-gold-soft">
+                <p className="font-display text-lg font-bold">{parish.name}</p>
+                <p className="text-xs uppercase tracking-[0.12em] text-gold-soft">
                   {parish.location}
                 </p>
               </div>
             </div>
-            <p className="mt-4 max-w-xs text-sm font-light leading-relaxed text-cream/65">
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-cream/90">
               A Roman Catholic community in West Kamias, Quezon City, gathered in
               the spirit of the Holy Family.
             </p>
           </div>
 
           <div>
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-gold-soft">
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.12em] text-gold-soft">
               Explore
             </p>
-            <ul className="space-y-2">
+            <ul>
               {nav.map((item) => (
                 <li key={item.href}>
                   <a
                     href={item.href}
-                    className="text-sm font-light text-cream/75 transition-colors hover:text-gold"
+                    className="flex min-h-12 items-center text-sm text-cream underline decoration-gold/60 underline-offset-4 hover:text-gold"
                   >
                     {item.label}
                   </a>
@@ -49,17 +49,28 @@ export default function Footer() {
           </div>
 
           <div>
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-gold-soft">
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.12em] text-gold-soft">
               Connect
             </p>
-            <ul className="space-y-2 text-sm font-light text-cream/75">
+            <ul className="space-y-2 text-sm text-cream/90">
               <li className="leading-relaxed">{parish.address}</li>
+              {parish.phones.map((p) => (
+                <li key={p.href}>
+                  <a
+                    href={p.href}
+                    className="inline-flex min-h-12 items-center underline decoration-gold/60 underline-offset-4 hover:text-gold"
+                  >
+                    {p.label}
+                  </a>
+                </li>
+              ))}
               <li>
                 <a
                   href={`mailto:${parish.email}`}
-                  className="transition-colors hover:text-gold"
+                  className="inline-block py-2 underline decoration-gold/60 underline-offset-4 [overflow-wrap:anywhere] hover:text-gold"
                 >
-                  {parish.email}
+                  {parish.email.split("@")[0]}
+                <wbr />@{parish.email.split("@")[1]}
                 </a>
               </li>
               <li>
@@ -67,7 +78,7 @@ export default function Footer() {
                   href={parish.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-colors hover:text-gold"
+                  className="inline-flex min-h-12 items-center underline decoration-gold/60 underline-offset-4 [overflow-wrap:anywhere] hover:text-gold"
                 >
                   Facebook Page
                 </a>
@@ -81,7 +92,7 @@ export default function Footer() {
             &ldquo;For where two or three are gathered in my name, there am I
             among them.&rdquo; — Matthew 18:20
           </p>
-          <p className="mt-4 text-xs font-light text-cream/50">
+          <p className="mt-4 text-xs text-cream/90">
             © {parish.fullName}. All rights reserved.
           </p>
         </div>

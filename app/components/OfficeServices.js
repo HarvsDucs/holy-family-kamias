@@ -2,7 +2,7 @@ import Link from "next/link";
 import { officeServices } from "../data";
 
 const ArrowIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="transition-transform group-hover:translate-x-0.5">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="transition-transform group-hover:translate-x-0.5">
     <path d="M5 12h14M13 6l6 6-6 6" />
   </svg>
 );
@@ -48,18 +48,18 @@ const icons = {
 
 export default function OfficeServices() {
   return (
-    <section id="office" className="relative bg-navy-deep py-24 text-cream">
+    <section id="office" className="relative bg-navy-deep py-16 sm:py-24 text-cream">
       <div className="cross-pattern absolute inset-0 opacity-40" />
       <div className="relative mx-auto max-w-6xl px-6">
         <div className="text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.35em] text-gold-soft">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-gold-soft">
             How We Can Help
           </p>
-          <h2 className="mt-3 font-display text-4xl font-semibold text-cream sm:text-5xl">
+          <h2 className="mt-3 font-display text-4xl font-bold text-cream sm:text-5xl">
             Parish Office Services
           </h2>
           <div className="gold-rule mx-auto my-6" />
-          <p className="mx-auto max-w-2xl text-base font-light leading-relaxed text-cream/75">
+          <p className="mx-auto max-w-2xl text-base leading-relaxed text-cream/90">
             The parish office is here to assist you with sacramental records,
             celebrations, and parish facilities. Visit us during office hours or
             message us on Facebook to get started.
@@ -69,20 +69,20 @@ export default function OfficeServices() {
         <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {officeServices.map((s) => {
             const cardClass =
-              "group flex flex-col rounded-2xl bg-white/5 p-8 ring-1 ring-cream/10 backdrop-blur transition-all hover:-translate-y-1 hover:bg-white/10 hover:ring-gold/30";
+              "group flex flex-col rounded-2xl bg-white/5 p-6 sm:p-8 ring-1 ring-cream/10 backdrop-blur transition-all hover:-translate-y-1 hover:bg-white/10 hover:ring-gold/30";
             const inner = (
               <>
                 <span className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-gold text-navy-deep">
                   {icons[s.icon]}
                 </span>
-                <h3 className="font-display text-2xl font-semibold text-cream">
+                <h3 className="font-display text-2xl font-bold text-cream">
                   {s.title}
                 </h3>
-                <p className="mt-3 text-sm font-light leading-relaxed text-cream/75">
+                <p className="mt-3 text-sm leading-relaxed text-cream/90">
                   {s.detail}
                 </p>
                 {s.href && (
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold uppercase tracking-wider text-gold-soft transition-colors group-hover:text-gold">
+                  <span className="mt-4 btn btn-gold sm:self-start">
                     View details
                     <ArrowIcon />
                   </span>
